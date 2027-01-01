@@ -189,9 +189,13 @@
       "templates:テンプレートを挿入": false,
       "command-palette:コマンドパレットを開く": false,
       "bases:新規ベースを作成": false,
-      "custom-sort:Toggle custom sorting": false
+      "custom-sort:Toggle custom sorting": false,
+      "obsidian-git:Open Git source control": false
     }
   },
   "active": "acf0646bec774108",
-  "lastOpenFiles": []
+  "lastOpenFiles": [
+    "meetings.qd",
+    "news.qd"
+  ]
 }
