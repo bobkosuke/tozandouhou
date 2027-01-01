@@ -41,7 +41,7 @@ jobs:
           quarkdown c index.qd -o docs
           quarkdown c meetings.qd -o docs
           quarkdown c reports.qd -o docs
-          cp docs/登山道法研究会/index.html docs/index.html
+          cp -r docs/登山道法研究会/* docs/
           cp docs/定例会-勉強会の活動実績-登山道法研究会/index.html docs/meetings.html
           cp docs/調査報告-登山道法研究会/index.html docs/reports.html
 
