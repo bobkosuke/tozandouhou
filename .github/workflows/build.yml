@@ -1,0 +1,39 @@
+name: Build Quarkdown and Deploy
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '*.qd'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Quarkdown
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/iamgio/quarkdown/main/install.sh | bash
+          echo "$HOME/.quarkdown/bin" >> $GITHUB_PATH
+
+      - name: Build HTML files
+        run: |
+          rm -rf docs && mkdir docs
+          quarkdown c index.qd -o docs
+          quarkdown c meetings.qd -o docs
+          quarkdown c reports.qd -o docs
+          cp docs/登山道法研究会/index.html docs/index.html
+          cp docs/定例会-勉強会の活動実績-登山道法研究会/index.html docs/meetings.html
+          cp docs/調査報告-登山道法研究会/index.html docs/reports.html
+
+      - name: Commit and push updated docs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/
+          git diff --staged --quiet || (git commit -m "Auto-build HTML from .qd files" && git push)
