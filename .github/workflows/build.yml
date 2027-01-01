@@ -24,7 +24,14 @@ jobs:
 
       - name: Install Quarkdown
         run: |
-          curl -fsSL https://github.com/iamgio/quarkdown/releases/latest/download/quarkdown.zip -o quarkdown.zip
+          ASSET_URL=$(curl -fsSL https://api.github.com/repos/iamgio/quarkdown/releases/latest | jq -r '.assets[] | select(.name | endswith(".zip")) | .browser_download_url' | head -n 1)
+          if [ -z "$ASSET_URL" ] || [ "$ASSET_URL" = "null" ]; then
+            echo "zipファイルが見つかりませんでした。リリース内のファイル一覧:"
+            curl -fsSL https://api.github.com/repos/iamgio/quarkdown/releases/latest | jq -r '.assets[].name'
+            exit 1
+          fi
+          echo "Downloading: $ASSET_URL"
+          curl -fsSL "$ASSET_URL" -o quarkdown.zip
           unzip -q quarkdown.zip -d "$HOME/quarkdown"
           QD_BIN=$(find "$HOME/quarkdown" -name quarkdown -type f | head -n 1)
           chmod +x "$QD_BIN"
