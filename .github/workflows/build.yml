@@ -19,7 +19,14 @@ jobs:
       - name: Install Quarkdown
         run: |
           curl -fsSL https://raw.githubusercontent.com/iamgio/quarkdown/main/install.sh | bash
-          echo "$HOME/.quarkdown/bin" >> $GITHUB_PATH
+          QD_BIN=$(find / -name quarkdown -type f -executable 2>/dev/null | head -n 1)
+          if [ -n "$QD_BIN" ]; then
+            echo "Found quarkdown at: $QD_BIN"
+            echo "$(dirname "$QD_BIN")" >> $GITHUB_PATH
+          else
+            echo "quarkdown executable not found after install"
+            exit 1
+          fi
 
       - name: Build HTML files
         run: |
